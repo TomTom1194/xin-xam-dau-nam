@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useGame } from './game/context'
 import IntroPage from './pages/IntroPage'
 import DrawPage from './pages/DrawPage'
@@ -45,11 +45,10 @@ export default function App() {
       </header>
       <main key={pathname} className="page">
         <Routes>
-          <Route path="/" element={<IntroPage />} />
           <Route path="/rut-xam" element={<DrawPage />} />
           <Route path="/mo-qua" element={<GiftPage />} />
           <Route path="/ket-thuc" element={<EndPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<IntroPage />} />
         </Routes>
       </main>
     </>
