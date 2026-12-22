@@ -1,0 +1,42 @@
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+.brand strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.site-nav {
+  margin-inline: -0.6rem;
+}
+.site-nav .nav-link {
+  --bs-nav-link-color: var(--fg);
+  --bs-nav-link-hover-color: var(--head);
+  padding: 0.5rem 0.6rem;
+}
+.site-nav .nav-link.active {
+  color: var(--head);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+@media (max-width: 575px) {
+  .site-nav .nav-link {
+    font-size: 0.95rem;
+    padding-inline: 0.5rem;
+  }
+}

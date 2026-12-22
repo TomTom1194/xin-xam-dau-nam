@@ -1,0 +1,75 @@
+.slip {
+  width: min(620px, 100%);
+  padding: 10px;
+  background: #ffe1e4;
+  border: 4px solid var(--ink);
+  color: var(--ink);
+  animation: unfold 0.95s cubic-bezier(0.3, 0.9, 0.25, 1) both;
+}
+.slip-inner {
+  position: relative;
+  border: 2px solid #c4122a;
+  padding: clamp(0.8rem, 4vw, 2.25rem);
+  animation: ink-in 0.5s 0.45s both;
+}
+.slip-head {
+  padding-right: 6rem;
+}
+.slip-no {
+  margin: 0;
+  font-weight: 600;
+  color: #b30f1b;
+}
+.slip h1 {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.9rem, 5.4vw, 2.9rem);
+  line-height: 1.12;
+}
+.seal {
+  position: absolute;
+  top: clamp(1rem, 3vw, 1.75rem);
+  right: clamp(0.9rem, 3vw, 1.75rem);
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  padding: 0.4rem;
+  text-align: center;
+  font: 800 1.35rem/1.1 var(--display);
+  color: #fff3d6;
+  background: #c4122a;
+  outline: 2px solid #c4122a;
+  outline-offset: 3px;
+  transform: rotate(-7deg);
+  animation: stamp 0.38s 1.15s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.verse {
+  margin: 1.6rem 0;
+  font: 600 clamp(0.95rem, 3.4vw, 1.6rem) / 1.5 var(--body);
+}
+.verse span {
+  text-wrap: balance;
+  display: block;
+}
+.readings {
+  margin-bottom: 0;
+  row-gap: 1rem;
+}
+.readings dt {
+  color: #b30f1b;
+  font-weight: 600;
+}
+.readings dd {
+  margin: 0;
+}
+@keyframes unfold {
+  from { clip-path: inset(6% 48.5%); }
+  to { clip-path: inset(0); }
+}
+@keyframes ink-in {
+  from { opacity: 0; }
+}
+@keyframes stamp {
+  from { opacity: 0; transform: rotate(6deg) scale(2.1); }
+  60% { opacity: 1; transform: rotate(-7deg) scale(0.93); }
+}

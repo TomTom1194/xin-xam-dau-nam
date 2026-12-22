@@ -1,0 +1,122 @@
+.end {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: 1.5rem 3rem;
+}
+.fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.branch {
+  position: fixed;
+  bottom: -30px;
+  width: min(27vw, 390px);
+  pointer-events: none;
+}
+.branch-left {
+  left: -20px;
+}
+.branch-right {
+  right: -20px;
+  transform: scaleX(-1);
+}
+.end-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  text-align: center;
+}
+.end h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(3.4rem, 10vw, 7.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.end h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.end a {
+  color: var(--mai);
+}
+.ticket {
+  --head: var(--son);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.75rem;
+  text-align: left;
+  background: var(--mai);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+}
+.ticket p {
+  margin: 0;
+}
+.ticket h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.15;
+}
+.ticket .ticket-claim {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  margin-right: 0.6rem;
+}
+.bars i {
+  width: 4px;
+  height: 100%;
+  background: currentColor;
+  transform: scaleY(0.3);
+  transform-origin: bottom;
+}
+.bars.on i {
+  animation: bar 0.7s ease-in-out infinite alternate;
+}
+.bars.on i:nth-child(2) {
+  animation-delay: -0.45s;
+}
+.bars.on i:nth-child(3) {
+  animation-delay: -0.2s;
+}
+@keyframes bar {
+  to { transform: scaleY(1); }
+}
+@media (max-width: 991px) {
+  .branch {
+    position: absolute;
+    width: 170px;
+    bottom: 0;
+  }
+  .end {
+    padding-bottom: 12.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .ticket {
+    flex-direction: column;
+    text-align: center;
+  }
+}

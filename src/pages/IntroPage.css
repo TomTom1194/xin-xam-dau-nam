@@ -1,0 +1,104 @@
+.hero {
+  flex: 1;
+  display: grid;
+  align-items: center;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 1.5rem 3rem;
+}
+.hero h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(3.9rem, 11.2vw, 9.4rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.hero h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.hero-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  font-weight: 600;
+}
+.btn-start {
+  --bs-btn-font-size: clamp(1.4rem, 2vw, 1.75rem);
+  --bs-btn-padding-x: 2.75rem;
+  --bs-btn-padding-y: 1.1rem;
+  --bs-btn-border-width: 4px;
+  margin-top: 1rem;
+}
+.hero-art {
+  position: relative;
+  height: min(620px, 76vh);
+  display: grid;
+  place-items: center;
+}
+.hero-art .drum {
+  position: absolute;
+  width: min(640px, 128%);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-art .tube {
+  transform: rotate(9deg) scale(1.45);
+  transform-origin: 50% 52%;
+}
+
+.how {
+  --head: var(--son);
+  position: relative;
+  z-index: 1;
+  background: var(--mai);
+  color: var(--ink);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  row-gap: 1.75rem;
+}
+.steps li {
+  display: flex;
+  gap: 1rem;
+}
+.steps p {
+  margin: 0;
+}
+.step-no {
+  min-width: 2.4rem;
+  font: 900 4.2rem/0.85 var(--display);
+  color: var(--son);
+}
+.how-note {
+  margin: 2.25rem 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .hero-copy {
+    padding-bottom: 1rem;
+  }
+  .hero-art {
+    height: 430px;
+    overflow: hidden;
+  }
+  .hero-art .tube {
+    transform: rotate(9deg) scale(1.05);
+  }
+  .hero-art .drum {
+    width: 480px;
+  }
+}
+@media (max-width: 480px) {
+  .btn-start {
+    display: block;
+  }
+}

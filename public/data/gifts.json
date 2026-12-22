@@ -1,0 +1,9 @@
+[
+  { "id": "tai-nghe", "name": "Tai nghe chống ồn", "description": "Phần quà lớn nhất của buổi chơi, chỉ có một.", "quantity": 1, "art": "headphones", "special": true },
+  { "id": "voucher", "name": "Phiếu mua sắm", "description": "Dùng để sắm Tết hoặc để dành sau Tết.", "quantity": 5, "art": "voucher" },
+  { "id": "gio-tet", "name": "Hộp mứt Tết", "description": "Mứt gừng, mứt dừa, hạt sen và hạt dưa.", "quantity": 10, "art": "sweets" },
+  { "id": "banh-chung", "name": "Cặp bánh chưng", "description": "Gói lá dong, nhân đậu xanh thịt mỡ.", "quantity": 10, "art": "banhchung" },
+  { "id": "binh-giu-nhiet", "name": "Bình giữ nhiệt", "description": "Để trên bàn làm việc, giữ ấm cả buổi sáng.", "quantity": 15, "art": "bottle" },
+  { "id": "tra-sen", "name": "Trà sen", "description": "Một hộp trà ướp sen để mời khách đầu năm.", "quantity": 20, "art": "tea" },
+  { "id": "li-xi", "name": "Bao lì xì may mắn", "description": "Lộc đầu năm. Phần quà này luôn còn, kể cả khi các quà khác đã hết.", "quantity": null, "art": "envelope" }
+]
