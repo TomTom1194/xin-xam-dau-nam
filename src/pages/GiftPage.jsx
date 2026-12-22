@@ -6,10 +6,11 @@ import { useGame } from '../game/context'
 import { remaining } from '../game/rules'
 import { playMusic } from '../game/audio'
 import { reducedMotion } from '../game/motion'
+import EnvelopeMark from '../components/EnvelopeMark'
 import GiftArt from '../components/GiftArt'
 import './GiftPage.css'
 
-const ENVELOPES = [0, 1, 2, 3, 4, 5]
+const WORDS = ['Phúc', 'Lộc', 'Thọ', 'Tài', 'An', 'Phát'] // dùng khi event.json không có "envelopes"
 const PETALS = ['#ffc72c', '#d3202c', '#fff6dc', '#ff7f98']
 
 export default function GiftPage() {
@@ -17,6 +18,7 @@ export default function GiftPage() {
   const navigate = useNavigate()
   const [picked, setPicked] = useState(gift ? 2 : null)
   const [done, setDone] = useState(Boolean(gift))
+  const words = [...(event.envelopes ?? []), ...WORDS].slice(0, 6)
   const table = useRef(null)
   const timer = useRef(0)
 
@@ -61,18 +63,18 @@ export default function GiftPage() {
         <p className="gift-sub" aria-live="polite">{sub}</p>
 
         <div className={`table-top ${picked !== null ? 'has-pick' : ''}`} ref={table}>
-          {ENVELOPES.map((i) => (
+          {words.map((word, i) => (
             <button
               key={i}
               type="button"
               className={`envelope e${i} ${picked === i ? 'picked' : ''}`}
               disabled={!fortune || picked !== null}
               onClick={() => choose(i)}
-              aria-label={`Phong bao số ${i + 1}`}
+              aria-label={`Phong bao chữ ${word}`}
             >
               <span className="env-back" />
               <span className="env-card">{picked === i && gift && <GiftArt gift={gift} size={84} />}</span>
-              <span className="env-front"><span className="env-mark">Lộc</span></span>
+              <span className="env-front"><EnvelopeMark word={word} index={i} /></span>
               <span className="env-flap" />
             </button>
           ))}

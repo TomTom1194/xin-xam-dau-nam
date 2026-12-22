@@ -11,6 +11,7 @@
     { "title": "Mở phong bao", "text": "Chọn một phong bao lì xì. Phần quà bên trong là của bạn." }
   ],
   "note": "Mỗi người chơi một lượt. Quẻ xăm chỉ để vui xuân, mọi quẻ đều là quẻ lành.",
+  "envelopes": ["Phúc", "Lộc", "Thọ", "Tài", "An", "Phát"],
   "ending": {
     "title": ["Chúc mừng", "năm mới"],
     "message": "Cảm ơn bạn đã cùng Siemens mở đầu một năm mới. Chúc bạn và gia đình mạnh khỏe, bình an, làm việc gì cũng thuận.",

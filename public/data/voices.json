@@ -1,0 +1,398 @@
+{
+ "1": {
+  "file": "audio/que/que-1.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 1. Mai nở trước hiên. Đại cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Mai vàng nở sớm trước hiên.",
+    "start": 2.75
+   },
+   {
+    "text": "Việc xưa còn dở nay liền hanh thông.",
+    "start": 4.51
+   },
+   {
+    "text": "Công việc. Việc dang dở từ năm cũ sẽ xong gọn trong quý đầu.",
+    "start": 6.58
+   },
+   {
+    "text": "Tài lộc. Có khoản đến đúng lúc cần.",
+    "start": 10.17
+   },
+   {
+    "text": "Sức khỏe. Ngủ đủ là khỏe.",
+    "start": 12.44
+   },
+   {
+    "text": "Gia đạo. Nhà có tin vui đầu xuân.",
+    "start": 14.24
+   }
+  ]
+ },
+ "2": {
+  "file": "audio/que/que-2.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 2. Thuận buồm. Đại cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Thuyền xuôi gió thuận buồm căng.",
+    "start": 2.35
+   },
+   {
+    "text": "Bến xa đã thấy ánh trăng đón chờ.",
+    "start": 4.27
+   },
+   {
+    "text": "Công việc. Dự án lớn đi đúng hướng, cứ giữ nhịp.",
+    "start": 6.35
+   },
+   {
+    "text": "Tài lộc. Chi tiêu có kế hoạch thì dư.",
+    "start": 9.39
+   },
+   {
+    "text": "Sức khỏe. Hợp với những chuyến đi xa.",
+    "start": 11.78
+   },
+   {
+    "text": "Gia đạo. Người thân ủng hộ lựa chọn của bạn.",
+    "start": 13.95
+   }
+  ]
+ },
+ "3": {
+  "file": "audio/que/que-3.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 3. Bếp lửa đêm ba mươi. Thượng cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Bánh chưng xanh, lửa hồng đêm.",
+    "start": 2.84
+   },
+   {
+    "text": "Nhà đông tiếng nói, ấm thêm nghĩa tình.",
+    "start": 4.7
+   },
+   {
+    "text": "Công việc. Làm chung thì nhanh hơn làm riêng.",
+    "start": 6.93
+   },
+   {
+    "text": "Tài lộc. Đủ đầy, không lo thiếu.",
+    "start": 9.4
+   },
+   {
+    "text": "Sức khỏe. Ăn uống điều độ sau Tết.",
+    "start": 11.55
+   },
+   {
+    "text": "Gia đạo. Năm của những bữa cơm đông người.",
+    "start": 13.78
+   }
+  ]
+ },
+ "4": {
+  "file": "audio/que/que-4.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 4. Chép vượt thác. Thượng cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Chép vàng vượt thác qua ghềnh.",
+    "start": 2.64
+   },
+   {
+    "text": "Bền lòng gắng sức, công thành mai sau.",
+    "start": 4.38
+   },
+   {
+    "text": "Công việc. Khó lúc đầu, về sau được công nhận.",
+    "start": 6.66
+   },
+   {
+    "text": "Tài lộc. Tích từng chút, cuối năm thành khoản lớn.",
+    "start": 9.43
+   },
+   {
+    "text": "Sức khỏe. Tập đều quan trọng hơn tập nặng.",
+    "start": 12.55
+   },
+   {
+    "text": "Gia đạo. Cả nhà kiên nhẫn cùng bạn.",
+    "start": 14.85
+   }
+  ]
+ },
+ "5": {
+  "file": "audio/que/que-5.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 5. Én đưa tin. Đại cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Én về chở nắng sang sông.",
+    "start": 2.53
+   },
+   {
+    "text": "Người xa gửi lại tin hồng đầu xuân.",
+    "start": 4.18
+   },
+   {
+    "text": "Công việc. Một lời mời mới đáng để cân nhắc.",
+    "start": 6.27
+   },
+   {
+    "text": "Tài lộc. Có lộc từ phương xa.",
+    "start": 8.81
+   },
+   {
+    "text": "Sức khỏe. Ra ngoài đón nắng nhiều hơn.",
+    "start": 10.85
+   },
+   {
+    "text": "Gia đạo. Gặp lại người lâu ngày không gặp.",
+    "start": 13.16
+   }
+  ]
+ },
+ "6": {
+  "file": "audio/que/que-6.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 6. Chén trà thong thả. Bình an.",
+    "start": 0.1
+   },
+   {
+    "text": "Trà thơm một chén thong dong.",
+    "start": 2.92
+   },
+   {
+    "text": "Chậm đi một bước mà lòng nhẹ tênh.",
+    "start": 4.57
+   },
+   {
+    "text": "Công việc. Nghĩ kỹ rồi hãy trả lời.",
+    "start": 6.71
+   },
+   {
+    "text": "Tài lộc. Ổn định, chưa cần vội đầu tư.",
+    "start": 9.06
+   },
+   {
+    "text": "Sức khỏe. Nghỉ đúng giờ, bớt cà phê chiều.",
+    "start": 11.49
+   },
+   {
+    "text": "Gia đạo. Ngồi lại nói chuyện, mọi việc êm.",
+    "start": 14.16
+   }
+  ]
+ },
+ "7": {
+  "file": "audio/que/que-7.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 7. Cây non bén rễ. Trung cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Cây non bén rễ đất lành.",
+    "start": 2.66
+   },
+   {
+    "text": "Chăm từng giọt nước, lá cành xanh tươi.",
+    "start": 4.28
+   },
+   {
+    "text": "Công việc. Hợp để học một kỹ năng mới.",
+    "start": 6.77
+   },
+   {
+    "text": "Tài lộc. Vốn nhỏ, lãi dần.",
+    "start": 9.14
+   },
+   {
+    "text": "Sức khỏe. Thói quen tốt bắt đầu từ tháng Giêng.",
+    "start": 11.24
+   },
+   {
+    "text": "Gia đạo. Trẻ nhỏ trong nhà mang lại niềm vui.",
+    "start": 13.94
+   }
+  ]
+ },
+ "8": {
+  "file": "audio/que/que-8.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 8. Trống hội đầu làng. Đại cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Trống đình rộn rã đầu làng.",
+    "start": 2.83
+   },
+   {
+    "text": "Tên ai được xướng giữa hàng bảng vàng.",
+    "start": 4.51
+   },
+   {
+    "text": "Công việc. Thành quả của bạn được gọi tên.",
+    "start": 6.64
+   },
+   {
+    "text": "Tài lộc. Có thưởng xứng đáng.",
+    "start": 9.15
+   },
+   {
+    "text": "Sức khỏe. Tinh thần phấn chấn.",
+    "start": 11.09
+   },
+   {
+    "text": "Gia đạo. Cả nhà cùng tự hào.",
+    "start": 12.98
+   }
+  ]
+ },
+ "9": {
+  "file": "audio/que/que-9.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 9. Mưa xuân. Thượng cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Mưa xuân lất phất ngoài sân.",
+    "start": 2.44
+   },
+   {
+    "text": "Hạt gieo năm cũ đến tuần trổ bông.",
+    "start": 3.92
+   },
+   {
+    "text": "Công việc. Công sức năm ngoái nay thấy kết quả.",
+    "start": 6.06
+   },
+   {
+    "text": "Tài lộc. Khoản cũ quay về.",
+    "start": 8.53
+   },
+   {
+    "text": "Sức khỏe. Giữ ấm khi trời trở gió.",
+    "start": 10.38
+   },
+   {
+    "text": "Gia đạo. Chuyện chờ lâu nay có câu trả lời.",
+    "start": 12.59
+   }
+  ]
+ },
+ "10": {
+  "file": "audio/que/que-10.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 10. Bạn đường. Thượng cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Đường dài có bạn đi cùng.",
+    "start": 2.45
+   },
+   {
+    "text": "Đèo cao mấy cũng về chung một nhà.",
+    "start": 4.08
+   },
+   {
+    "text": "Công việc. Đồng đội tốt là vận may lớn nhất.",
+    "start": 6.15
+   },
+   {
+    "text": "Tài lộc. Góp chung thì nên việc.",
+    "start": 8.8
+   },
+   {
+    "text": "Sức khỏe. Rủ người tập cùng sẽ bền.",
+    "start": 10.74
+   },
+   {
+    "text": "Gia đạo. Tình cảm thêm gắn bó.",
+    "start": 13.02
+   }
+  ]
+ },
+ "11": {
+  "file": "audio/que/que-11.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 11. Mâm ngũ quả. Trung cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Mâm vàng ngũ quả đủ đầy.",
+    "start": 2.75
+   },
+   {
+    "text": "Cho đi một nắm, tháng ngày nhận thêm.",
+    "start": 4.4
+   },
+   {
+    "text": "Công việc. Giúp người khác, việc mình cũng trôi.",
+    "start": 6.61
+   },
+   {
+    "text": "Tài lộc. Rộng rãi vừa phải, lộc còn dài.",
+    "start": 9.42
+   },
+   {
+    "text": "Sức khỏe. Thêm rau quả vào bữa trưa.",
+    "start": 12.22
+   },
+   {
+    "text": "Gia đạo. Trên dưới thuận hòa.",
+    "start": 14.42
+   }
+  ]
+ },
+ "12": {
+  "file": "audio/que/que-12.mp3",
+  "parts": [
+   {
+    "text": "Quẻ số 12. Sao sáng đêm xuân. Đại cát.",
+    "start": 0.1
+   },
+   {
+    "text": "Đêm qua sao sáng trên đầu.",
+    "start": 3.01
+   },
+   {
+    "text": "Điều mong chưa nói, nhiệm mầu đã nghe.",
+    "start": 4.69
+   },
+   {
+    "text": "Công việc. Ý tưởng bạn ấp ủ gặp đúng người nghe.",
+    "start": 6.8
+   },
+   {
+    "text": "Tài lộc. Lộc đến bất ngờ.",
+    "start": 9.57
+   },
+   {
+    "text": "Sức khỏe. Khỏe từ giấc ngủ sâu.",
+    "start": 11.4
+   },
+   {
+    "text": "Gia đạo. Một điều ước thành thật.",
+    "start": 13.45
+   }
+  ]
+ }
+}

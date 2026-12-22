@@ -5,7 +5,9 @@ import { createShaker, flightFrames } from '../game/shaker'
 import { clack } from '../game/audio'
 import { reducedMotion, wait } from '../game/motion'
 import { CHOSEN } from '../components/sticks'
+import { unlockVoice, useReader } from '../game/reader'
 import Drum from '../components/Drum'
+import Goat from '../components/Goat'
 import Stick from '../components/Stick'
 import Tube from '../components/Tube'
 import Slip from '../components/Slip'
@@ -15,17 +17,44 @@ export default function DrawPage() {
   const { fortune, drawFortune } = useGame()
   // ready: chờ lắc, auto: ống tự lắc, flying: thẻ đang bay, slip: đọc quẻ
   const [phase, setPhase] = useState('ready') // mỗi lần vào trang là một lần rút mới
+  const mouth = useRef(null)
+  const { part, reading, start, stop } = useReader(mouth)
+  const showSlip = phase === 'slip' && fortune
+
+  // Quẻ mở ra và đóng dấu xong thì chú dê bắt đầu đọc
+  useEffect(() => {
+    if (!showSlip) return
+    const timer = setTimeout(() => start(fortune), 1500)
+    return () => {
+      clearTimeout(timer)
+      stop()
+    }
+  }, [showSlip, fortune, start, stop])
+
+  let mood = 'idle'
+  if (reading) mood = 'reading'
+  else if (phase === 'auto') mood = 'excited'
 
   return (
-    <section className="draw container-xl">
-      {phase === 'slip' && fortune ? (
-        <>
-          <Slip fortune={fortune} />
-          <Link to="/mo-qua" className="btn btn-tet btn-tet-red">Đi mở quà</Link>
-        </>
-      ) : (
-        <Shaking phase={phase} setPhase={setPhase} drawFortune={drawFortune} />
-      )}
+    <section className={`draw container-xl ${showSlip ? 'has-slip' : ''}`}>
+      <div className="draw-goat">
+        <Goat mood={mood} mouthRef={mouth} />
+      </div>
+      <div className="draw-main">
+        {showSlip ? (
+          <>
+            <Slip fortune={fortune} part={part} />
+            <div className="slip-actions">
+              <button type="button" className="btn btn-tet" onClick={() => (reading ? stop() : start(fortune))}>
+                {reading ? 'Dừng đọc' : 'Nghe đọc lại'}
+              </button>
+              <Link to="/mo-qua" className="btn btn-tet btn-tet-red">Đi mở quà</Link>
+            </div>
+          </>
+        ) : (
+          <Shaking phase={phase} setPhase={setPhase} drawFortune={drawFortune} />
+        )}
+      </div>
     </section>
   )
 }
@@ -102,6 +131,7 @@ function Shaking({ phase, setPhase, drawFortune }) {
   }, [setPhase])
 
   const auto = () => {
+    unlockVoice()
     if (reducedMotion()) {
       drawFortune()
       setPhase('slip')
@@ -120,6 +150,7 @@ function Shaking({ phase, setPhase, drawFortune }) {
     if (grab.current !== null) shaker.current.pull(e.clientX - grab.current)
   }
   const up = () => {
+    unlockVoice()
     grab.current = null
     shaker.current.release()
   }

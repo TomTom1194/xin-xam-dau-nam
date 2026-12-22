@@ -37,12 +37,17 @@ export function stopMusic() {
   if (music && !music.paused) fadeTo(0, () => music.pause())
 }
 
-// Tiếng thẻ tre va vào thành ống
+// Dùng chung cho tiếng động và giọng đọc
 let ctx
+export function audioContext() {
+  ctx ??= new AudioContext()
+  return ctx
+}
+
+// Tiếng thẻ tre va vào thành ống
 export function clack(strength) {
   try {
-    ctx ??= new AudioContext()
-    ctx.resume()
+    audioContext().resume()
     for (let i = 0; i < 3; i++) {
       const at = ctx.currentTime + i * 0.012 + Math.random() * 0.01
       const osc = ctx.createOscillator()

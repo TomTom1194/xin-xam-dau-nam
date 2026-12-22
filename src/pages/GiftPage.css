@@ -41,6 +41,29 @@
 .e3 { --x: 80px; --y: -12px; --r: 2deg; }
 .e4 { --x: 240px; --y: 0px; --r: 5deg; }
 .e5 { --x: 400px; --y: 26px; --r: 9deg; }
+.envelope {
+  --paper: #d3202c;
+  --flap: #a50e1a;
+  --inside: #7d0812;
+  --mark: #ffc72c;
+  --word: #b30f1b;
+}
+.e1,
+.e4 {
+  --paper: #ffc72c;
+  --flap: #f2a900;
+  --inside: #b87400;
+  --mark: #c4122a;
+  --word: #fff3d6;
+}
+.e2 {
+  --paper: #1f6b3b;
+  --flap: #174f2c;
+  --inside: #0f3a1f;
+}
+.e3 {
+  --mark: #fff6dc;
+}
 .envelope:not(:disabled):hover,
 .envelope:not(:disabled):focus-visible {
   transform: translate3d(var(--x), calc(var(--y) - 18px), 0) rotate(var(--r));
@@ -62,7 +85,7 @@
 }
 .env-back {
   inset: 0;
-  background: #7d0812;
+  background: var(--inside);
   border: 3px solid var(--ink);
 }
 .env-card {
@@ -81,20 +104,19 @@
   display: grid;
   place-items: center;
   padding-top: 34px;
-  background: #d3202c;
+  background: var(--paper);
   border: 3px solid var(--ink);
   clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%);
 }
 .env-mark {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  background: var(--mai);
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  color: var(--son);
-  font: 800 1.35rem/1 var(--display);
+  width: 114px;
+  height: 114px;
+  flex: none;
+}
+.env-mark text {
+  fill: var(--word);
+  font-family: var(--display);
+  font-weight: 800;
 }
 .env-flap {
   z-index: 3;
@@ -102,7 +124,7 @@
   right: 0;
   top: 0;
   height: 37%;
-  background: #a50e1a;
+  background: var(--flap);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: perspective(500px) rotateX(0deg);
   transform-origin: 50% 0;
@@ -211,9 +233,8 @@
   .e4 { --x: 0px; --y: 78px; --r: 2deg; }
   .e5 { --x: 112px; --y: 84px; --r: 8deg; }
   .env-mark {
-    width: 50px;
-    height: 50px;
-    font-size: 1.1rem;
+    width: 88px;
+    height: 88px;
   }
   .env-card .gift-art {
     width: 66px;

@@ -1,13 +1,37 @@
 .draw {
   flex: 1;
+  display: grid;
+  grid-template-columns: clamp(220px, 25vw, 310px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding-block: 0.5rem 2.5rem;
+}
+.draw-goat {
+  align-self: end;
+  padding-bottom: 1rem;
+}
+.draw.has-slip {
+  grid-template-columns: clamp(220px, 25vw, 310px) minmax(0, 620px);
+  justify-content: center;
+}
+.has-slip .draw-goat {
+  align-self: center;
+}
+.draw-main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 1.25rem;
-  padding-block: 0.5rem 2.5rem;
 }
-.draw > h1 {
+.has-slip .draw-main {
+  align-items: flex-start;
+}
+.slip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.draw-main > h1 {
   margin: 0;
   text-align: center;
   font-size: clamp(1.8rem, 4.2vw, 3.1rem);
@@ -72,4 +96,33 @@
 .gone {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Màn hình nhỏ: chú dê ló lên sau tờ quẻ, chỉ khi quẻ đã mở */
+@media (max-width: 991px) {
+  .draw {
+    display: block;
+  }
+  .draw-goat {
+    display: none;
+  }
+  .has-slip .draw-goat {
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    animation: peek 0.7s 0.7s cubic-bezier(0.3, 0.9, 0.25, 1) both;
+  }
+  .has-slip .draw-main {
+    align-items: center;
+  }
+  .slip-actions {
+    justify-content: center;
+  }
+}
+@keyframes peek {
+  from { transform: translateY(100%); clip-path: inset(0 0 100%); }
+  to { transform: none; clip-path: inset(0); }
 }

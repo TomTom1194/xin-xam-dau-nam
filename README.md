@@ -29,6 +29,14 @@ Mỗi phần quà có:
 
 Quà còn càng nhiều thì càng dễ trúng.
 
+`envelopes` trong `event.json` là chữ trên 6 phong bao. Mỗi chữ nên từ 5 ký tự trở xuống.
+
+## Giọng đọc của thầy đồ dê
+
+- Chú dê ưu tiên giọng tiếng Việt có sẵn trên máy (macOS có giọng Linh). Độ cao và tốc độ chỉnh ở `PITCH` và `RATE` đầu tệp `src/game/reader.js`.
+- Máy không có giọng Việt sẽ phát bản thu sẵn `public/audio/que/que-<số>.mp3`. Nếu sửa lời một quẻ trong `fortunes.json`, bản thu của quẻ đó không còn khớp và sẽ không được phát. Giọng của máy thì luôn đọc theo lời mới.
+- Bản thu sẵn tạo bằng Piper, giọng vais1000, huấn luyện từ VAIS-1000 Vietnamese Speech Synthesis Corpus (CC BY 4.0), đã nâng cao độ.
+
 ## Khi tổ chức
 
 - Số quà đã phát được nhớ trên từng trình duyệt. Nếu mỗi người dùng một máy, số lượng không được cộng chung, nên hãy cho mọi người chơi trên cùng một máy.
