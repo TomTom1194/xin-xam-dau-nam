@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
 import { GameContext } from './context'
-import { pickFortune, pickGift } from './rules'
-import { load, save } from './storage'
+import { pickGift, pickOne } from './rules'
+import { EMPTY, load, save } from './storage'
 
-const FILES = ['event', 'fortunes', 'gifts']
+const FILES = ['event', 'riddles', 'idioms', 'gifts']
+const RULES = { riddleTries: 3, idiomTries: 2, riskEnvelopes: 2, riddleTiles: 36, idiomTiles: 20 } // dùng khi event.json không có "rules"
 
 export default function GameProvider({ children }) {
   const [data, setData] = useState(null)
@@ -27,52 +28,65 @@ export default function GameProvider({ children }) {
 
   useEffect(() => save(turn), [turn])
 
-  const drawFortune = useCallback(() => {
-    const picked = pickFortune(data.fortunes)
-    setTurn((t) => ({ ...t, fortune: picked.number }))
+  const drawRiddle = useCallback(() => {
+    // Rút lại sau khi thua thì tránh câu vừa bị lộ đáp án
+    const others = data.riddles.filter((r) => r.number !== turn.riddle)
+    const picked = pickOne(others.length ? others : data.riddles)
+    setTurn((t) => ({ ...t, riddle: picked.number }))
     return picked
-  }, [data])
+  }, [data, turn.riddle])
+
+  const takeRisk = useCallback(
+    () => setTurn((t) => ({ ...t, stage: 'risk', idiom: pickOne(data.idioms).number })),
+    [data],
+  )
+
+  const setStage = useCallback((stage) => setTurn((t) => ({ ...t, stage })), [])
 
   const openGift = useCallback(() => {
-    const picked = pickGift(data.gifts, turn.given)
+    const picked = pickGift(data.gifts, turn.given, turn.stage === 'lost2')
     if (picked) {
       setTurn((t) => ({
         ...t,
-        gift: picked.id,
+        gifts: [...t.gifts, picked.id],
         given: { ...t.given, [picked.id]: (t.given[picked.id] ?? 0) + 1 },
       }))
     }
-    return picked
-  }, [data, turn.given])
+  }, [data, turn.given, turn.stage])
 
   // Trả kho quà về số lượng ban đầu và cho mở phong bao lại
-  const resetGifts = useCallback(() => setTurn((t) => ({ ...t, gift: null, given: {} })), [])
+  const resetGifts = useCallback(() => setTurn((t) => ({ ...t, gifts: [], given: {} })), [])
 
-  const newTurn = useCallback(
-    () => setTurn((t) => ({ ...t, fortune: null, gift: null })),
-    [],
-  )
+  const newTurn = useCallback(() => setTurn((t) => ({ ...EMPTY, given: t.given })), [])
 
   const value = useMemo(
     () =>
       data && {
-        ...data,
+        event: data.event,
+        rules: { ...RULES, ...data.event.rules },
+        gifts: data.gifts,
+        riddles: data.riddles,
+        idioms: data.idioms,
         given: turn.given,
-        fortune: data.fortunes.find((f) => f.number === turn.fortune) ?? null,
-        gift: data.gifts.find((g) => g.id === turn.gift) ?? null,
-        drawFortune,
+        stage: turn.stage,
+        riddle: data.riddles.find((r) => r.number === turn.riddle) ?? null,
+        idiom: data.idioms.find((r) => r.number === turn.idiom) ?? null,
+        myGifts: turn.gifts.map((id) => data.gifts.find((g) => g.id === id)).filter(Boolean),
+        drawRiddle,
+        takeRisk,
+        setStage,
         openGift,
         resetGifts,
         newTurn,
       },
-    [data, turn, drawFortune, openGift, resetGifts, newTurn],
+    [data, turn, drawRiddle, takeRisk, setStage, openGift, resetGifts, newTurn],
   )
 
   if (failed) {
     return (
       <p className="load-error" role="alert">
         Không đọc được dữ liệu trò chơi. Kiểm tra các tệp trong thư mục data (event.json,
-        fortunes.json, gifts.json) rồi tải lại trang.
+        riddles.json, idioms.json, gifts.json) rồi tải lại trang.
       </p>
     )
   }

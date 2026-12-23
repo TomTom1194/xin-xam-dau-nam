@@ -1,6 +1,6 @@
 // Lưu lượt chơi và số quà đã phát ngay trên trình duyệt này (không có máy chủ).
 const KEY = 'xin-xam-dau-nam'
-export const EMPTY = { fortune: null, gift: null, given: {} }
+export const EMPTY = { stage: 'none', riddle: null, idiom: null, gifts: [], given: {} }
 
 export function load() {
   try {

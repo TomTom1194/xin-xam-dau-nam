@@ -18,6 +18,7 @@
   align-self: center;
 }
 .draw-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -98,7 +99,7 @@
   pointer-events: none;
 }
 
-/* Màn hình nhỏ: chú dê ló lên sau tờ quẻ, chỉ khi quẻ đã mở */
+/* Màn hình nhỏ: chú dê ló lên sau tờ giấy, chỉ khi thẻ đã rơi */
 @media (max-width: 991px) {
   .draw {
     display: block;

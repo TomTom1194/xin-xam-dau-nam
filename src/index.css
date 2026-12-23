@@ -107,6 +107,14 @@ h3 { font-weight: 700; font-size: 1.35rem; margin-bottom: 0.2rem; }
   --bs-btn-disabled-border-color: var(--ink);
   --bs-btn-disabled-opacity: 1;
 }
+.btn-tet-green {
+  --bs-btn-color: #fff3d6;
+  --bs-btn-bg: var(--la);
+  --bs-btn-hover-color: #fff3d6;
+  --bs-btn-hover-bg: #2a8249;
+  --bs-btn-active-color: #fff3d6;
+  --bs-btn-active-bg: #174f2c;
+}
 .btn-tet-line {
   --bs-btn-color: var(--mai);
   --bs-btn-bg: var(--dem);
@@ -118,6 +126,17 @@ h3 { font-weight: 700; font-size: 1.35rem; margin-bottom: 0.2rem; }
   outline: 3px solid var(--head);
   outline-offset: 4px;
   box-shadow: none;
+}
+/* Cánh hoa của hàm scatter() */
+.petal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 40%;
+  width: 15px;
+  height: 11px;
+  border-radius: 100% 0;
+  pointer-events: none;
 }
 .load-error {
   margin: 20vh auto;

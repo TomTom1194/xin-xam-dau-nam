@@ -1,0 +1,12 @@
+[
+  { "number": 1, "clue": ["Khi lòng rộn ràng hết mức,", "người ta ví với ngày lớn nhất trong năm."], "answer": "Vui như Tết", "decoys": ["hội", "là", "xuân"], "wish": "Chúc bạn ngày nào cũng vui như thế." },
+  { "number": 2, "clue": ["Tờ lịch cuối cùng sắp rơi,", "nhà nhà tất bật dọn dẹp, sắm sửa."], "answer": "Năm hết Tết đến", "decoys": ["xuân", "về", "cũ"], "wish": "Chúc bạn khép lại năm cũ thật nhẹ nhàng." },
+  { "number": 3, "clue": ["Hai tiếng đầu mong yên ổn, mạnh khỏe.", "Hai tiếng sau mong giàu có, phát đạt."], "answer": "An khang thịnh vượng", "decoys": ["phú", "quý", "thọ"], "wish": "Chúc cả nhà bạn khỏe mạnh và sung túc." },
+  { "number": 4, "clue": ["Mười nghìn việc trong năm,", "việc nào cũng đúng như mình mong."], "answer": "Vạn sự như ý", "decoys": ["thành", "phúc", "tâm"], "wish": "Chúc bạn mong gì được nấy." },
+  { "number": 5, "clue": ["Tiễn cái cũ, đón cái mới.", "Nói bằng bốn tiếng Hán Việt."], "answer": "Tống cựu nghênh tân", "decoys": ["xuân", "niên", "khai"], "wish": "Chúc bạn bỏ lại điều buồn, đón về điều vui." },
+  { "number": 6, "clue": ["Đầu năm nhà nông nhìn trời,", "mong thời tiết chiều lòng người cả vụ."], "answer": "Mưa thuận gió hòa", "decoys": ["nắng", "xuân", "mát"], "wish": "Chúc mọi việc của bạn đều thuận lợi." },
+  { "number": 7, "clue": ["Người xông đất nhẹ vía, lúc mở hàng trơn tru,", "thì cả năm việc sau cũng trót lọt."], "answer": "Đầu xuôi đuôi lọt", "decoys": ["năm", "ngược", "trước"], "wish": "Chúc bạn khởi đầu suôn sẻ, kết thúc tốt đẹp." },
+  { "number": 8, "clue": ["Lời chúc cho người buôn bán: của cải vào, may mắn cũng vào.", "Có một tiếng được nhắc lại hai lần."], "answer": "Tấn tài tấn lộc", "decoys": ["phát", "phúc", "đại"], "wish": "Chúc bạn tiền vào đều đều." },
+  { "number": 9, "clue": ["Tháng Giêng, đường vào chùa Hương", "người chen người, vai sát vai."], "answer": "Đông như trẩy hội", "decoys": ["kiến", "chợ", "đi"], "wish": "Chúc nhà bạn lúc nào cũng đông vui." },
+  { "number": 10, "clue": ["Nén hương ngày Tết nhắc con cháu:", "hưởng điều lành hôm nay, đừng quên người khơi dòng."], "answer": "Uống nước nhớ nguồn", "decoys": ["ăn", "quả", "cây"], "wish": "Chúc gia đình bạn luôn ấm áp nghĩa tình." }
+]

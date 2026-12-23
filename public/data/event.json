@@ -2,16 +2,17 @@
   "company": "Siemens",
   "year": "Tết Đinh Mùi 2027",
   "title": ["Xin xăm", "đầu năm"],
-  "intro": "Đầu xuân, cả nhà Siemens cùng lắc ống xăm, đọc một lời chúc cho năm mới và mở một phong bao quà.",
+  "intro": "Đầu xuân, cả nhà Siemens cùng lắc ống xăm, giải câu đố của thầy đồ dê và mở phong bao quà.",
   "time": "",
   "place": "",
   "steps": [
-    { "title": "Lắc ống xăm", "text": "Kéo ống xăm qua lại, hoặc bấm nút để ống tự lắc, đến khi một thẻ xăm rơi ra." },
-    { "title": "Đọc quẻ", "text": "Mỗi thẻ mang một số, ứng với một quẻ có thơ và lời chúc cho năm mới." },
-    { "title": "Mở phong bao", "text": "Chọn một phong bao lì xì. Phần quà bên trong là của bạn." }
+    { "title": "Lắc ống xăm", "text": "Kéo ống xăm qua lại, hoặc bấm nút để ống tự lắc. Thẻ rơi ra mang số câu đố của bạn." },
+    { "title": "Giải câu đố", "text": "Ghép ô chữ thành một từ về ngày Tết. Giải được rồi, bạn có thể take risk thêm vòng thành ngữ." },
+    { "title": "Mở phong bao", "text": "Chọn trong 10 phong bao lì xì. Phần quà bên trong là của bạn." }
   ],
-  "note": "Mỗi người chơi một lượt. Quẻ xăm chỉ để vui xuân, mọi quẻ đều là quẻ lành.",
-  "envelopes": ["Phúc", "Lộc", "Thọ", "Tài", "An", "Phát"],
+  "note": "Take risk: giải đúng thành ngữ thì được mở hai phong bao, giải sai thì chỉ còn quà may mắn.",
+  "rules": { "riddleTries": 3, "idiomTries": 2, "riskEnvelopes": 2, "riddleTiles": 36, "idiomTiles": 20 },
+  "envelopes": ["Phúc", "Lộc", "Thọ", "Tài", "An", "Phát", "Khang", "Xuân", "Hỷ", "Vượng"],
   "ending": {
     "title": ["Chúc mừng", "năm mới"],
     "message": "Cảm ơn bạn đã cùng Siemens mở đầu một năm mới. Chúc bạn và gia đình mạnh khỏe, bình an, làm việc gì cũng thuận.",

@@ -8,16 +8,6 @@ import { audioContext } from './audio'
 const PITCH = 1.55 // 1 là giọng thường, cao nhất là 2
 const RATE = 0.95
 
-// Mỗi phần tử ứng với một đoạn trên quẻ: tên quẻ, 2 câu thơ, 4 lời giải
-export const fortuneScript = (f) => [
-  `Quẻ số ${f.number}. ${f.name}. ${f.grade}.`,
-  ...f.verse.map((line) => `${line}.`),
-  `Công việc. ${f.work}`,
-  `Tài lộc. ${f.money}`,
-  `Sức khỏe. ${f.health}`,
-  `Gia đạo. ${f.home}`,
-]
-
 const synth = window.speechSynthesis
 const vietnameseVoice = () => synth?.getVoices().find((v) => /^vi\b/i.test(v.lang.replace('_', '-')))
 
@@ -80,11 +70,11 @@ function speakWithDevice(voice, parts, { onPart, setTalking, signal }) {
   })
 }
 
-async function playRecording(number, parts, { onPart, setLevel, signal }) {
+async function playRecording(id, parts, { onPart, setLevel, signal }) {
   const base = import.meta.env.BASE_URL
   const { data } = await axios.get(`${base}data/voices.json`, { signal })
-  const voice = data[number]
-  // Lời trong fortunes.json đã sửa thì bản thu không còn khớp
+  const voice = data[id]
+  // Lời trong riddles.json hoặc idioms.json đã sửa thì bản thu không còn khớp
   if (!voice || voice.parts.some((p, i) => p.text !== parts[i])) return
   const file = await axios.get(`${base}${voice.file}`, { responseType: 'arraybuffer', signal })
   const ctx = audioContext()
@@ -135,7 +125,7 @@ export function useReader(mouthRef) {
   }, [])
 
   const start = useCallback(
-    async (fortune) => {
+    async ({ id, parts }) => {
       job.current?.abort()
       const control = new AbortController()
       const { signal } = control
@@ -158,14 +148,13 @@ export function useReader(mouthRef) {
         raf = requestAnimationFrame(flap)
       }
 
-      const parts = fortuneScript(fortune)
       const tools = { onPart: setPart, setLevel, setTalking, signal }
       try {
         const voice = vietnameseVoice()
         const spoken = voice && (await speakWithDevice(voice, parts, tools))
-        if (!spoken && !signal.aborted) await playRecording(fortune.number, parts, tools)
+        if (!spoken && !signal.aborted) await playRecording(id, parts, tools)
       } catch {
-        // Không phát được tiếng: người chơi vẫn đọc quẻ bằng mắt
+        // Không phát được tiếng: người chơi vẫn đọc được trên giấy
       }
       setTalking(false)
       if (job.current === control) {

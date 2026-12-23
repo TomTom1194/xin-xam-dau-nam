@@ -12,14 +12,18 @@
   max-width: 40em;
 }
 .gift-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
   min-height: 60px;
 }
 
 .table-top {
-  --w: 128px;
-  --h: 196px;
+  --w: 116px;
+  --h: 176px;
   position: relative;
-  height: 400px;
+  height: 470px;
 }
 .envelope {
   position: absolute;
@@ -35,12 +39,17 @@
   transform: translate3d(var(--x), var(--y), 0) rotate(var(--r));
   transition: transform 0.85s cubic-bezier(0.3, 0.9, 0.25, 1), opacity 0.5s;
 }
-.e0 { --x: -400px; --y: 26px; --r: -9deg; }
-.e1 { --x: -240px; --y: 0px; --r: -5deg; }
-.e2 { --x: -80px; --y: -12px; --r: -2deg; }
-.e3 { --x: 80px; --y: -12px; --r: 2deg; }
-.e4 { --x: 240px; --y: 0px; --r: 5deg; }
-.e5 { --x: 400px; --y: 26px; --r: 9deg; }
+/* Hai hàng, mỗi hàng năm phong bao */
+.e0 { --x: -330px; --y: -92px; --r: -7deg; }
+.e1 { --x: -165px; --y: -108px; --r: -3deg; }
+.e2 { --x: 0px; --y: -112px; --r: 1deg; }
+.e3 { --x: 165px; --y: -108px; --r: 4deg; }
+.e4 { --x: 330px; --y: -92px; --r: 7deg; }
+.e5 { --x: -330px; --y: 106px; --r: -4deg; }
+.e6 { --x: -165px; --y: 94px; --r: -1deg; }
+.e7 { --x: 0px; --y: 92px; --r: -2deg; }
+.e8 { --x: 165px; --y: 94px; --r: 2deg; }
+.e9 { --x: 330px; --y: 106px; --r: 5deg; }
 .envelope {
   --paper: #d3202c;
   --flap: #a50e1a;
@@ -49,19 +58,23 @@
   --word: #b30f1b;
 }
 .e1,
-.e4 {
+.e4,
+.e5,
+.e7 {
   --paper: #ffc72c;
   --flap: #f2a900;
   --inside: #b87400;
   --mark: #c4122a;
   --word: #fff3d6;
 }
-.e2 {
+.e2,
+.e8 {
   --paper: #1f6b3b;
   --flap: #174f2c;
   --inside: #0f3a1f;
 }
-.e3 {
+.e3,
+.e9 {
   --mark: #fff6dc;
 }
 .envelope:not(:disabled):hover,
@@ -69,15 +82,18 @@
   transform: translate3d(var(--x), calc(var(--y) - 18px), 0) rotate(var(--r));
   transition-duration: 0.3s;
 }
+.envelope.used {
+  display: none;
+}
 .has-pick .envelope:not(.picked) {
-  transform: translate3d(var(--x), 260px, 0) rotate(calc(var(--r) * 3));
+  transform: translate3d(var(--x), 300px, 0) rotate(calc(var(--r) * 3));
   opacity: 0;
   visibility: hidden;
   transition: transform 0.6s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.5s 0.1s, visibility 0s 0.6s;
 }
 .envelope.picked {
   z-index: 2;
-  transform: translate3d(0, 62px, 0) scale(1.2);
+  transform: translate3d(0, 78px, 0) scale(1.4);
 }
 
 .envelope > span {
@@ -103,14 +119,14 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding-top: 34px;
+  padding-top: 30px;
   background: var(--paper);
   border: 3px solid var(--ink);
   clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%);
 }
 .env-mark {
-  width: 114px;
-  height: 114px;
+  width: 104px;
+  height: 104px;
   flex: none;
 }
 .env-mark text {
@@ -137,16 +153,6 @@
 }
 .picked .env-card {
   transform: translate3d(0, -56%, 0);
-}
-.petal {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 40%;
-  width: 15px;
-  height: 11px;
-  border-radius: 100% 0;
-  pointer-events: none;
 }
 
 .gift-list {
@@ -221,27 +227,39 @@
 }
 
 @media (max-width: 991px) {
+  /* Ba hàng: 3, 4, 3 */
   .table-top {
-    --w: 98px;
-    --h: 150px;
-    height: 370px;
+    --w: 80px;
+    --h: 120px;
+    height: 430px;
   }
-  .e0 { --x: -112px; --y: -86px; }
-  .e1 { --x: 0px; --y: -94px; --r: -1deg; }
-  .e2 { --x: 112px; --y: -86px; --r: 6deg; }
-  .e3 { --x: -112px; --y: 84px; --r: -4deg; }
-  .e4 { --x: 0px; --y: 78px; --r: 2deg; }
-  .e5 { --x: 112px; --y: 84px; --r: 8deg; }
+  .e0 { --x: -96px; --y: -138px; --r: -6deg; }
+  .e1 { --x: 0px; --y: -144px; }
+  .e2 { --x: 96px; --y: -138px; --r: 5deg; }
+  .e3 { --x: -138px; --y: 2px; --r: -5deg; }
+  .e4 { --x: -46px; --y: -4px; --r: -1deg; }
+  .e5 { --x: 46px; --y: -4px; --r: 2deg; }
+  .e6 { --x: 138px; --y: 2px; --r: 5deg; }
+  .e7 { --x: -96px; --y: 138px; --r: -3deg; }
+  .e8 { --x: 0px; --y: 134px; --r: 1deg; }
+  .e9 { --x: 96px; --y: 138px; --r: 6deg; }
+  .env-front {
+    padding-top: 22px;
+  }
+  .env-card {
+    inset: 5px;
+    padding-top: 5px;
+  }
   .env-mark {
-    width: 88px;
-    height: 88px;
+    width: 73px;
+    height: 73px;
   }
   .env-card .gift-art {
-    width: 66px;
-    height: 66px;
+    width: 52px;
+    height: 52px;
   }
   .envelope.picked {
-    transform: translate3d(0, 56px, 0) scale(1.45);
+    transform: translate3d(0, 70px, 0) scale(1.9);
   }
 }
 @media (max-width: 575px) {

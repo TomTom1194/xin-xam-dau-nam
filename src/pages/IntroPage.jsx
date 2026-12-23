@@ -5,7 +5,7 @@ import Tube from '../components/Tube'
 import './IntroPage.css'
 
 export default function IntroPage() {
-  const { event } = useGame()
+  const { event, newTurn } = useGame()
 
   return (
     <>
@@ -24,7 +24,7 @@ export default function IntroPage() {
                 {event.place && <span>{event.place}</span>}
               </p>
             )}
-            <Link to="/rut-xam" className="btn btn-tet btn-start">Vào rút xăm</Link>
+            <Link to="/rut-xam" className="btn btn-tet btn-start" onClick={newTurn}>Vào rút xăm</Link>
           </div>
           <div className="col-lg-5 hero-art">
             <Drum />

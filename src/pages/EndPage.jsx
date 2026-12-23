@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useGame } from '../game/context'
 import { getMusic, playMusic, stopMusic } from '../game/audio'
+import { envelopesFor } from '../game/rules'
 import Branch from '../components/Branch'
 import Fireworks from '../components/Fireworks'
 import GiftArt from '../components/GiftArt'
 import './EndPage.css'
 
 export default function EndPage() {
-  const { event, fortune, gift, newTurn } = useGame()
+  const { event, rules, stage, riddle, idiom, myGifts, newTurn } = useGame()
+  const canOpen = envelopesFor(stage, rules) > 0
   const navigate = useNavigate()
   const [playing, setPlaying] = useState(false)
 
@@ -49,19 +51,26 @@ export default function EndPage() {
         </h1>
         <p className="lead-text">{event.ending.message}</p>
 
-        {fortune && gift ? (
+        {myGifts.length > 0 ? (
           <div className="ticket">
-            <GiftArt gift={gift} size={104} />
-            <div>
-              <h2>{gift.name}</h2>
-              <p>Quẻ số {fortune.number}, {fortune.name}</p>
-              <p className="ticket-claim">{event.ending.claim}</p>
+            <div className="ticket-gifts">
+              {myGifts.map((g, i) => (
+                <div key={i}>
+                  <GiftArt gift={g} size={myGifts.length > 1 ? 72 : 104} />
+                  <h2>{g.name}</h2>
+                </div>
+              ))}
             </div>
+            <p>
+              Đã giải: {riddle?.answer}
+              {stage === 'won2' && idiom && `, ${idiom.answer}`}
+            </p>
+            <p className="ticket-claim">{event.ending.claim}</p>
           </div>
         ) : (
           <p>
             Bạn chưa mở quà.{' '}
-            {fortune ? <Link to="/mo-qua">Đi mở quà</Link> : <Link to="/rut-xam">Đi rút xăm</Link>}
+            {canOpen ? <Link to="/mo-qua">Đi mở quà</Link> : <Link to="/rut-xam">Đi giải câu đố</Link>}
           </p>
         )}
 

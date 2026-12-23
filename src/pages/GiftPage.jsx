@@ -3,22 +3,26 @@ import { Link, useNavigate } from 'react-router-dom'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import { useGame } from '../game/context'
-import { remaining } from '../game/rules'
+import { envelopesFor, remaining } from '../game/rules'
 import { playMusic } from '../game/audio'
 import { reducedMotion } from '../game/motion'
+import { scatter } from '../game/scatter'
 import EnvelopeMark from '../components/EnvelopeMark'
 import GiftArt from '../components/GiftArt'
 import './GiftPage.css'
 
-const WORDS = ['Phúc', 'Lộc', 'Thọ', 'Tài', 'An', 'Phát'] // dùng khi event.json không có "envelopes"
-const PETALS = ['#ffc72c', '#d3202c', '#fff6dc', '#ff7f98']
+// dùng khi event.json không có đủ "envelopes"
+const WORDS = ['Phúc', 'Lộc', 'Thọ', 'Tài', 'An', 'Phát', 'Khang', 'Xuân', 'Hỷ', 'Vượng']
 
 export default function GiftPage() {
-  const { event, fortune, gift, gifts, given, openGift, resetGifts } = useGame()
+  const { event, rules, stage, gifts, myGifts, given, openGift, resetGifts } = useGame()
   const navigate = useNavigate()
-  const [picked, setPicked] = useState(gift ? 2 : null)
-  const [done, setDone] = useState(Boolean(gift))
-  const words = [...(event.envelopes ?? []), ...WORDS].slice(0, 6)
+  const allowed = envelopesFor(stage, rules)
+  const finished = allowed > 0 && myGifts.length >= allowed
+  const [picked, setPicked] = useState(finished ? 2 : null)
+  const [done, setDone] = useState(finished)
+  const [used, setUsed] = useState([]) // các phong bao đã mở trước đó trong lượt này
+  const words = [...(event.envelopes ?? []), ...WORDS].slice(0, 10)
   const table = useRef(null)
   const timer = useRef(0)
 
@@ -28,7 +32,7 @@ export default function GiftPage() {
   }, [])
 
   const choose = (i) => {
-    if (picked !== null || !fortune) return
+    if (picked !== null || myGifts.length >= allowed) return
     openGift()
     setPicked(i)
     const still = reducedMotion()
@@ -42,6 +46,7 @@ export default function GiftPage() {
     if (!window.confirm('Đặt lại toàn bộ quà về số lượng ban đầu?')) return
     clearTimeout(timer.current)
     resetGifts()
+    setUsed([])
     setPicked(null)
     setDone(false)
   }
@@ -51,10 +56,21 @@ export default function GiftPage() {
     navigate('/ket-thuc')
   }
 
+  const nextEnvelope = () => {
+    setUsed([...used, picked])
+    setPicked(null)
+    setDone(false)
+  }
+
+  const gift = picked === null ? null : myGifts[myGifts.length - 1]
   const shown = done && gift
-  let sub = 'Bạn cần rút xăm trước khi mở quà.'
+  const left = allowed - myGifts.length
+  let sub = 'Giải được câu đố của thầy đồ dê thì mới mở được phong bao.'
   if (shown) sub = gift.description
-  else if (fortune) sub = 'Bên trong là phần quà của bạn. Đã mở rồi thì không đổi được đâu nhé.'
+  else if (stage === 'risk') sub = 'Bạn đang take risk dở. Giải xong thành ngữ rồi quay lại đây nhé.'
+  else if (left > 1) sub = `Bạn được mở ${left} phong bao. Mở cái đầu tiên đi nào.`
+  else if (myGifts.length > 0) sub = 'Còn một phong bao nữa cho bạn.'
+  else if (allowed) sub = 'Bên trong là phần quà của bạn. Đã mở rồi thì không đổi được đâu nhé.'
 
   return (
     <>
@@ -67,8 +83,8 @@ export default function GiftPage() {
             <button
               key={i}
               type="button"
-              className={`envelope e${i} ${picked === i ? 'picked' : ''}`}
-              disabled={!fortune || picked !== null}
+              className={`envelope e${i} ${picked === i ? 'picked' : ''} ${used.includes(i) ? 'used' : ''}`}
+              disabled={!allowed || picked !== null}
               onClick={() => choose(i)}
               aria-label={`Phong bao chữ ${word}`}
             >
@@ -81,8 +97,11 @@ export default function GiftPage() {
         </div>
 
         <div className="gift-action">
-          {!fortune && <Link to="/rut-xam" className="btn btn-tet btn-tet-red">Đi rút xăm</Link>}
-          {shown && (
+          {!allowed && <Link to="/rut-xam" className="btn btn-tet btn-tet-red">Đi giải câu đố</Link>}
+          {shown && left > 0 && (
+            <button type="button" className="btn btn-tet btn-tet-red" onClick={nextEnvelope}>Mở phong bao tiếp theo</button>
+          )}
+          {shown && left <= 0 && (
             <button type="button" className="btn btn-tet btn-tet-red" onClick={finish}>Nhận quà</button>
           )}
         </div>
@@ -139,32 +158,4 @@ function GiftList({ gifts, given, pending, onReset }) {
       </div>
     </section>
   )
-}
-
-// Cánh hoa tung ra khi quà lộ diện
-function scatter(host) {
-  if (!host) return
-  for (let i = 0; i < 34; i++) {
-    const el = document.createElement('i')
-    el.className = 'petal'
-    el.style.background = PETALS[i % PETALS.length]
-    host.append(el)
-    const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6
-    const d = 130 + Math.random() * 190
-    const x = Math.cos(a) * d
-    const y = Math.sin(a) * d
-    const spin = (Math.random() - 0.5) * 900
-    const remove = () => el.remove()
-    el.animate(
-      [
-        { transform: 'translate3d(0,0,0) rotate(0deg) scale(.4)', opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' },
-        {
-          transform: `translate3d(${x}px,${y}px,0) rotate(${spin * 0.6}deg) scale(1)`,
-          opacity: 1, offset: 0.35, easing: 'cubic-bezier(.4,0,.8,.7)',
-        },
-        { transform: `translate3d(${x * 1.25}px,${y + 330}px,0) rotate(${spin}deg) scale(.9)`, opacity: 0 },
-      ],
-      { duration: 1900 + Math.random() * 1100, fill: 'forwards' },
-    ).finished.then(remove, remove)
-  }
 }

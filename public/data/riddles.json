@@ -1,0 +1,14 @@
+[
+  { "number": 1, "clue": ["Áo xanh vuông vức bốn bề", "Đậu vàng, thịt béo ngủ kề nếp thơm"], "answer": "Bánh chưng", "decoys": "ÉTO", "wish": "Chúc bạn một năm vuông vức, đủ đầy." },
+  { "number": 2, "clue": ["Không cành, không lá, trên cao", "Nở bừng một thoáng, xôn xao cả trời"], "answer": "Pháo hoa", "decoys": "ĐĂN", "wish": "Chúc năm mới của bạn rực rỡ như pháo hoa." },
+  { "number": 3, "clue": ["Áo hồng bé nhỏ trao tay", "Chúc nhau tuổi mới, ruột đầy lộc xuân"], "answer": "Lì xì", "decoys": "TỀNÊ", "wish": "Chúc bạn một năm lộc đến đầy tay." },
+  { "number": 4, "clue": ["Miền Nam nắng ấm gọi về", "Vàng tươi năm cánh, trước hè đón xuân"], "answer": "Hoa mai", "decoys": "ĐÀU", "wish": "Chúc bạn nở hoa trong mọi việc." },
+  { "number": 5, "clue": ["Mưa xuân đất Bắc bay bay", "Má hồng e ấp trên cây đợi người"], "answer": "Hoa đào", "decoys": "MIÚ", "wish": "Chúc bạn một năm hồng hào, tươi thắm." },
+  { "number": 6, "clue": ["Anh em năm sắc một nhà", "Cùng lên bàn cúng ông bà ngày xuân"], "answer": "Mâm ngũ quả", "decoys": "CỖE", "wish": "Chúc nhà bạn năm nay hái nhiều quả ngọt." },
+  { "number": 7, "clue": ["Nửa đêm hai bạn gặp nhau", "Bạn già lui bước, bạn sau tới liền"], "answer": "Giao thừa", "decoys": "NĂM", "wish": "Chúc bạn gác lại chuyện cũ, đón điều mới thật vui." },
+  { "number": 8, "clue": ["Quanh năm giữ bếp lửa nhà", "Cưỡi con chép đỏ bay xa lên trời"], "answer": "Ông Táo", "decoys": "CÁBẾ", "wish": "Chúc bếp nhà bạn quanh năm đỏ lửa." },
+  { "number": 9, "clue": ["Sáng mùng Một, bước qua thềm", "Khách đầu tiên đến mang thêm vận lành"], "answer": "Xông đất", "decoys": "HÀU", "wish": "Chúc bạn gặp toàn người mang may mắn tới." },
+  { "number": 10, "clue": ["Hai anh giấy đỏ song đôi", "Đứng hai bên cửa, nói lời mừng xuân"], "answer": "Câu đối", "decoys": "THƯ", "wish": "Chúc bạn năm nay việc tốt đến có đôi." },
+  { "number": 11, "clue": ["Củ non trắng nõn ngâm chua", "Thiếu tôi, thịt mỡ ăn thua một phần"], "answer": "Dưa hành", "decoys": "KIỆ", "wish": "Chúc bạn một năm ăn ngon, ngủ khỏe." },
+  { "number": 12, "clue": ["Đầu to, mắt chớp, miệng cười", "Trống vang tôi nhảy cho người xem vui"], "answer": "Múa lân", "decoys": "RỒG", "wish": "Chúc bạn một năm rộn ràng tiếng cười." }
+]

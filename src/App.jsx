@@ -5,6 +5,7 @@ import IntroPage from './pages/IntroPage'
 import DrawPage from './pages/DrawPage'
 import GiftPage from './pages/GiftPage'
 import EndPage from './pages/EndPage'
+import HostPage from './pages/HostPage'
 import './App.css'
 
 const PAGES = [
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/rut-xam" element={<DrawPage />} />
           <Route path="/mo-qua" element={<GiftPage />} />
           <Route path="/ket-thuc" element={<EndPage />} />
+          <Route path="/nguoi-dan" element={<HostPage />} />
           <Route path="*" element={<IntroPage />} />
         </Routes>
       </main>

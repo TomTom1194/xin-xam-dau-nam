@@ -16,7 +16,8 @@ npm run preview  # xem thử bản build
 | Tệp | Nội dung |
 | --- | --- |
 | `public/data/event.json` | Tên công ty, năm, lời giới thiệu, thời gian, địa điểm, cách chơi, lời kết, đường dẫn nhạc |
-| `public/data/fortunes.json` | Các quẻ xăm. Thêm hoặc bớt tùy ý, `number` không được trùng |
+| `public/data/riddles.json` | Câu đố vòng 1. Người chơi ghép từng chữ cái |
+| `public/data/idioms.json` | Thành ngữ vòng take risk. Người chơi ghép từng tiếng |
 | `public/data/gifts.json` | Các phần quà |
 
 `time` và `place` trong `event.json` đang để trống nên chưa hiện. Điền vào là hiện ở trang giới thiệu.
@@ -29,12 +30,33 @@ Mỗi phần quà có:
 
 Quà còn càng nhiều thì càng dễ trúng.
 
-`envelopes` trong `event.json` là chữ trên 6 phong bao. Mỗi chữ nên từ 5 ký tự trở xuống.
+`envelopes` trong `event.json` là chữ trên 10 phong bao. Mỗi chữ nên từ 5 ký tự trở xuống.
+
+## Luật chơi
+
+1. Thẻ xăm rơi ra mang số của một câu đố. Giải đúng thì được mở 1 phong bao. Hết lần thử thì rút thẻ khác.
+2. Giải đúng rồi có thể take risk. Giải đúng thành ngữ thì được mở 2 phong bao. Giải sai thì chỉ còn 1 phong bao chứa quà không giới hạn (`quantity: null`).
+
+Chỉnh trong `rules` của `event.json`: `riddleTries` (số lần thử câu đố), `idiomTries` (số lần thử thành ngữ), `riskEnvelopes` (số phong bao khi thắng take risk), `riddleTiles` và `idiomTiles` (tổng số ô chữ trong khay, càng nhiều càng khó).
+
+Khi người chơi hết lần thử, màn hình không tự hiện đáp án. Người dẫn game công bố, hoặc bấm "Hiện đáp án" để thầy đồ dê đọc.
+
+### Trang đáp án cho người dẫn game
+
+Mở `#/nguoi-dan`, ví dụ `http://localhost:5173/#/nguoi-dan`. Trang này không có trong thanh điều hướng và không có mật khẩu, nên đừng chia sẻ đường dẫn.
+
+Mỗi câu đố và thành ngữ có:
+
+- `number`: số thứ tự, không được trùng trong cùng một tệp.
+- `clue`: các dòng câu đố.
+- `answer`: đáp án, các tiếng cách nhau một dấu cách.
+- `decoys`: các ô gây nhiễu luôn có mặt. Câu đố dùng chuỗi chữ cái, thành ngữ dùng danh sách tiếng. Trò chơi tự thêm ô ngẫu nhiên cho đủ số lượng.
+- `wish`: câu chúc thầy đồ dê đọc cùng đáp án.
 
 ## Giọng đọc của thầy đồ dê
 
 - Chú dê ưu tiên giọng tiếng Việt có sẵn trên máy (macOS có giọng Linh). Độ cao và tốc độ chỉnh ở `PITCH` và `RATE` đầu tệp `src/game/reader.js`.
-- Máy không có giọng Việt sẽ phát bản thu sẵn `public/audio/que/que-<số>.mp3`. Nếu sửa lời một quẻ trong `fortunes.json`, bản thu của quẻ đó không còn khớp và sẽ không được phát. Giọng của máy thì luôn đọc theo lời mới.
+- Máy không có giọng Việt sẽ phát bản thu sẵn trong `public/audio/que`. Nếu sửa `clue`, `answer` hoặc `wish`, bản thu của câu đó không còn khớp và sẽ không được phát. Giọng của máy thì luôn đọc theo lời mới.
 - Bản thu sẵn tạo bằng Piper, giọng vais1000, huấn luyện từ VAIS-1000 Vietnamese Speech Synthesis Corpus (CC BY 4.0), đã nâng cao độ.
 
 ## Khi tổ chức

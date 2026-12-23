@@ -17,7 +17,7 @@ function Medallion({ x, y, s = 1 }) {
 }
 
 // Thầy đồ dê: khăn đóng, kính tròn, áo dài gấm, tay cầm bút lông và cuộn giấy.
-// mood: "idle" đứng chờ, "excited" khi lắc ống xăm, "reading" khi đọc quẻ.
+// mood: "idle" đứng chờ, "excited" khi lắc ống xăm, "reading" khi đọc, "no" khi ghép sai.
 // mouthRef trỏ tới miệng, để giọng đọc điều khiển độ mở.
 export default function Goat({ mood, mouthRef }) {
   return (

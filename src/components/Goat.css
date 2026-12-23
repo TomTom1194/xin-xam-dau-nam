@@ -63,6 +63,12 @@
   animation-duration: 0.45s;
 }
 
+/* Lắc đầu khi ghép sai */
+.goat.is-no .goat-head {
+  animation: goat-no 0.3s ease-in-out 3 alternate;
+}
+
+@keyframes goat-no { from { transform: translateX(-7px) rotate(-5deg); } to { transform: translateX(7px) rotate(5deg); } }
 @keyframes goat-breathe { from { transform: scale(1, 1); } to { transform: scale(1.008, 0.985); } }
 @keyframes goat-look { 0%, 35% { transform: rotate(-2deg); } 65%, 100% { transform: rotate(3deg); } }
 @keyframes goat-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }

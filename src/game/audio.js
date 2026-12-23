@@ -64,3 +64,26 @@ export function clack(strength) {
     // Không có Web Audio: bỏ qua tiếng động
   }
 }
+
+// Nốt đàn báo kết quả: đúng thì đi lên theo ngũ cung, sai thì hai nốt trầm
+export function chime(right) {
+  try {
+    audioContext().resume()
+    const notes = right ? [587, 659, 784, 880, 1175] : [262, 220]
+    notes.forEach((freq, i) => {
+      const at = ctx.currentTime + i * (right ? 0.085 : 0.16)
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'triangle'
+      osc.frequency.value = freq
+      gain.gain.setValueAtTime(0.0001, at)
+      gain.gain.exponentialRampToValueAtTime(0.16, at + 0.008)
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.55)
+      osc.connect(gain).connect(ctx.destination)
+      osc.start(at)
+      osc.stop(at + 0.6)
+    })
+  } catch {
+    // Không có Web Audio: bỏ qua tiếng động
+  }
+}

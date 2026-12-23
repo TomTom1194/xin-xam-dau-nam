@@ -12,16 +12,16 @@
   padding: clamp(0.8rem, 4vw, 2.25rem);
   animation: ink-in 0.5s 0.45s both;
 }
-.slip-head {
-  padding-right: 6rem;
-}
 .slip-no {
   margin: 0;
   font-weight: 600;
   color: #b30f1b;
 }
-.slip h1 {
-  margin: 0.1rem 0 0;
+.beside-seal {
+  padding-right: 6rem;
+}
+.slip h1:not(.clue) {
+  margin: 0.1rem 6rem 0 0;
   font-size: clamp(1.9rem, 5.4vw, 2.9rem);
   line-height: 1.12;
 }
@@ -43,8 +43,7 @@
   transform: rotate(-7deg);
   animation: stamp 0.38s 1.15s cubic-bezier(0.3, 0, 0.3, 1) both;
 }
-.slip mark,
-.slip h1 span {
+.slip mark {
   padding: 0;
   color: inherit;
   background: linear-gradient(var(--mai), var(--mai)) no-repeat 0 0 / 0% 100%;
@@ -55,24 +54,14 @@
 .slip .being-read {
   background-size: 100% 100%;
 }
-.verse {
-  margin: 1.6rem 0;
-  font: 600 clamp(0.95rem, 3.4vw, 1.6rem) / 1.5 var(--body);
+.wish {
+  margin: 1.2rem 0 0;
+  font-size: clamp(1.1rem, 3.2vw, 1.4rem);
 }
-.verse span {
-  text-wrap: balance;
-  display: block;
-}
-.readings {
-  margin-bottom: 0;
-  row-gap: 1rem;
-}
-.readings dt {
-  color: #b30f1b;
-  font-weight: 600;
-}
-.readings dd {
-  margin: 0;
+.risk {
+  margin: 1.4rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 2px solid #c4122a;
 }
 @keyframes unfold {
   from { clip-path: inset(6% 48.5%); }
@@ -84,4 +73,11 @@
 @keyframes stamp {
   from { opacity: 0; transform: rotate(6deg) scale(2.1); }
   60% { opacity: 1; transform: rotate(-7deg) scale(0.93); }
+}
+@media (max-width: 575px) {
+  .seal {
+    width: 62px;
+    height: 62px;
+    font-size: 1.05rem;
+  }
 }

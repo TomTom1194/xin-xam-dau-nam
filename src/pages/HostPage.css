@@ -1,0 +1,27 @@
+.host {
+  padding-block: 1rem 3rem;
+}
+.host h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.12;
+}
+.host-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.host-list li {
+  display: flex;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 2px solid #dd3a3a;
+}
+.host-list h3,
+.host-list p {
+  margin: 0;
+}
+.host-no {
+  min-width: 2.4rem;
+  font: 900 2rem/1 var(--display);
+  color: var(--head);
+}
